@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fffaf4" />
+    <meta name="description" content="Choose a Pocket Pal and grow tiny goals together." />
+    <title>Pocket Pals — Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Rounded+Display&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="home">
+    <div class="page-shell">
+      <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="index.html" aria-label="Pocket Pals home"><span class="brand-mark" aria-hidden="true"><span class="brand-eye left"></span><span class="brand-eye right"></span><span class="brand-smile"></span></span><span>Pocket Pals</span></a>
+        <div class="topbar-links" aria-label="Pocket Pals pages">
+          <a class="topbar-link active" href="index.html" aria-current="page">Home</a>
+          <a class="topbar-link" href="pet.html?slot=0">My savings</a>
+        </div>
+      </nav>
+
+      <main id="top" class="home-page">
+        <section class="home-hero" aria-labelledby="homeHeroTitle">
+          <h1 id="homeHeroTitle">Pocket Pals</h1>
+        </section>
+
+        <section class="tama-grid" aria-label="Your Pocket Pals">
+          <button class="tama-card pet-slot-card" type="button" data-pet-card data-slot="0"><div class="tama-card-art"><div class="tama-card-pet egg-pet egg-yellow" data-pet-sprite role="img" aria-label="No name egg"></div></div><div class="tama-card-copy"><h2 data-pet-name>No name</h2><span class="tama-status" data-pet-status>Still an egg</span><span class="rarity-badge rarity-hidden" data-pet-rarity>Rarity unknown</span><p data-pet-description>Save more to hatch another buddy.</p><div class="home-progress-copy"><span data-pet-goal>Your next goal</span><strong data-pet-saved>$0 of $0 saved</strong></div><div class="progress-track home-progress-track" data-pet-progress role="progressbar" aria-label="Pet savings progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div></div></button>
+          <button class="tama-card pet-slot-card" type="button" data-pet-card data-slot="1"><div class="tama-card-art"><div class="tama-card-pet egg-pet egg-yellow" data-pet-sprite role="img" aria-label="No name egg"></div></div><div class="tama-card-copy"><h2 data-pet-name>No name</h2><span class="tama-status" data-pet-status>Still an egg</span><span class="rarity-badge rarity-hidden" data-pet-rarity>Rarity unknown</span><p data-pet-description>Save more to hatch another buddy.</p><div class="home-progress-copy"><span data-pet-goal>Your next goal</span><strong data-pet-saved>$0 of $0 saved</strong></div><div class="progress-track home-progress-track" data-pet-progress role="progressbar" aria-label="Pet savings progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div></div></button>
+          <button class="tama-card pet-slot-card" type="button" data-pet-card data-slot="2"><div class="tama-card-art"><div class="tama-card-pet egg-pet egg-yellow" data-pet-sprite role="img" aria-label="No name egg"></div></div><div class="tama-card-copy"><h2 data-pet-name>No name</h2><span class="tama-status" data-pet-status>Still an egg</span><span class="rarity-badge rarity-hidden" data-pet-rarity>Rarity unknown</span><p data-pet-description>Save more to hatch another buddy.</p><div class="home-progress-copy"><span data-pet-goal>Your next goal</span><strong data-pet-saved>$0 of $0 saved</strong></div><div class="progress-track home-progress-track" data-pet-progress role="progressbar" aria-label="Pet savings progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div></div></button>
+          <button class="tama-card add-tama-card" type="button" data-open-goal><div class="add-tama-plus" aria-hidden="true">+</div><div class="tama-card-copy"><h2>Add new</h2><p>Start a new goal.</p></div></button>
+        </section>
+      </main>
+
+      <footer class="footer"><span>Made for tiny steps &amp; big dreams</span><span aria-hidden="true">♡</span></footer>
+    </div>
+
+    <div class="goal-modal" id="goalModal" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle" hidden>
+      <button class="modal-close" id="closeGoalModal" type="button" aria-label="Close goal form">×</button>
+      <section class="setup-card goal-modal-card" id="goalSetup" aria-label="Create your savings goal">
+        <div class="preview-panel">
+          <div class="preview-topline"><span class="mini-label">YOUR EGG</span><span class="sparkle-cluster" aria-hidden="true">✦ ˚ ✧</span></div>
+          <div class="pet-stage pre-hatch" id="petStage">
+            <span class="stage-star star-one" aria-hidden="true">✦</span><span class="stage-star star-two" aria-hidden="true">✧</span><span class="stage-star star-three" aria-hidden="true">✦</span>
+            <span class="hatch-egg" aria-hidden="true"></span><span class="hatch-sparkles" aria-hidden="true">✦  ✧  ✦</span>
+            <div class="pet-shadow" aria-hidden="true"></div><div id="petIllustration" class="pet-illustration" role="img" aria-label="Your Pocket Pal is waiting to hatch"></div>
+          </div>
+          <div class="preview-copy"><div class="preview-name-row"><h2 id="previewName">???</h2><span class="level-badge" id="previewLevel">Egg</span></div><p id="previewMood">Waiting for your first goal</p></div>
+        </div>
+        <div class="form-panel">
+          <div class="form-heading"><p class="section-kicker">NEW ADVENTURE</p><h2 id="goalModalTitle">Make a goal to hatch a buddy.</h2><p>Choose a name, tell us what you want, and the egg will reveal a surprise pal.</p></div>
+          <form id="goalForm">
+            <div class="form-row"><label class="field-label" for="buddyName">Buddy name</label><input id="buddyName" name="buddyName" type="text" maxlength="18" placeholder="e.g. Sunny" autocomplete="off" required /></div>
+            <div class="form-row"><label class="field-label" for="goalName">What are you saving for?</label><input id="goalName" name="goalName" type="text" maxlength="28" placeholder="e.g. New skateboard" autocomplete="off" required /></div>
+            <div class="goal-details-grid"><div class="form-row"><label class="field-label" for="goalAmount">How much do you need?</label><div class="input-wrap"><span class="currency-symbol" aria-hidden="true">$</span><input id="goalAmount" name="goalAmount" type="number" min="1" max="9999" step="1" placeholder="100" required /></div></div><div class="form-row"><label class="field-label" for="goalDueDate">When is it due?</label><input id="goalDueDate" name="goalDueDate" type="date" required /></div></div>
+            <div class="form-row note-row"><label class="field-label" for="goalNote">Anything else? <span class="optional-label">optional</span></label><textarea id="goalNote" name="goalNote" maxlength="100" rows="2" placeholder="A little note for future you"></textarea></div>
+            <div class="form-actions"><button class="primary-button" type="submit"><span class="submit-label">Hatch my buddy</span> <span aria-hidden="true">→</span></button><p class="form-note"><span aria-hidden="true">⌁</span> Your pal’s look is a surprise; rarity follows the species</p><details class="rarity-odds" data-rarity-odds><summary>Show rarity odds</summary><div class="rarity-odds-list"><span class="rarity-common" data-odds-key="common">Common <b data-odds-percent>—</b></span><span class="rarity-uncommon" data-odds-key="uncommon">Uncommon <b data-odds-percent>—</b></span><span class="rarity-rare" data-odds-key="rare">Rare <b data-odds-percent>—</b></span><span class="rarity-epic" data-odds-key="epic">Epic <b data-odds-percent>—</b></span><span class="rarity-legendary" data-odds-key="legendary">Legendary <b data-odds-percent>—</b></span></div></details></div>
+            <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <div class="hatch-cutscene" id="hatchCutscene" hidden aria-live="polite"><div class="cutscene-card"><p class="section-kicker">HATCHING</p><div class="cutscene-stage"><div class="hatch-visual-effects" aria-hidden="true"><span class="hatch-ring"></span><span class="hatch-particle particle-one">✦</span><span class="hatch-particle particle-two">✧</span><span class="hatch-particle particle-three">✦</span><span class="hatch-particle particle-four">·</span><span class="hatch-particle particle-five">✧</span><span class="hatch-particle particle-six">✦</span></div><button class="cutscene-egg" id="cutsceneEgg" type="button" aria-label="Advance the egg hatch"></button><div class="cutscene-pet" id="cutscenePet" aria-hidden="true"></div></div><h2 id="cutsceneTitle">Something is stirring...</h2><p id="cutsceneHint">The shell feels warm. Click to listen.</p><p id="cutsceneRarity" class="rarity-badge" hidden>Rarity draw</p></div></div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

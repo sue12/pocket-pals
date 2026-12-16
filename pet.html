@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fffaf4" />
+    <meta name="description" content="Track a Pocket Pal and help it grow stronger." />
+    <title>Pocket Pals — Your buddy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Rounded+Display&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="pet">
+    <div class="page-shell">
+      <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="index.html" aria-label="Pocket Pals home"><span class="brand-mark" aria-hidden="true"><span class="brand-eye left"></span><span class="brand-eye right"></span><span class="brand-smile"></span></span><span>Pocket Pals</span></a>
+        <div class="topbar-actions">
+          <div class="topbar-links" aria-label="Pocket Pals pages">
+            <a class="topbar-link active" href="pet.html?slot=0" aria-current="page">My savings</a>
+            <a class="topbar-link" href="index.html">Home</a>
+          </div>
+          <a class="ghost-button" id="editGoalLink" href="index.html">Edit goal</a>
+          <button class="ghost-button" id="resetButton" type="button">Reset buddy</button>
+        </div>
+      </nav>
+
+      <main id="top">
+        <section class="page-heading" aria-labelledby="savingPageTitle">
+          <div>
+            <p class="section-kicker">YOUR POCKET PAL</p>
+            <h1 id="savingPageTitle">Keep your goal growing.</h1>
+            <p>Every little save makes your Pocket Pal happier and stronger.</p>
+          </div>
+          <a class="primary-button page-heading-button" href="index.html"><span>Home</span> <span aria-hidden="true">→</span></a>
+        </section>
+
+        <section class="savings-card setup-card" aria-label="Your savings dashboard">
+          <div class="preview-panel">
+            <div class="preview-topline"><span class="mini-label">YOUR POCKET PAL</span><span class="sparkle-cluster" aria-hidden="true">✦ ˚ ✧</span></div>
+            <div class="pet-stage" id="petStage">
+              <span class="stage-star star-one" aria-hidden="true">✦</span><span class="stage-star star-two" aria-hidden="true">✧</span><span class="stage-star star-three" aria-hidden="true">✦</span>
+              <div class="pet-shadow" aria-hidden="true"></div><div id="petIllustration" class="pet-illustration" role="img" aria-label="Your Pocket Pal preview"></div>
+            </div>
+            <div class="preview-copy"><div class="preview-name-row"><h2 id="previewName">No name</h2><span class="level-badge" id="previewLevel">Lv. 1</span></div><span class="rarity-badge rarity-common" id="rarityText">Common rarity</span><p id="previewMood">Ready for a new adventure</p></div>
+          </div>
+
+          <section class="dashboard dashboard-in-card" id="dashboard" aria-labelledby="dashboardTitle">
+            <div class="dashboard-header"><div><p class="section-kicker">SAVING SPACE</p><h2 id="dashboardTitle">Your buddy is on a roll.</h2></div><div class="streak-pill"><span class="streak-flame" aria-hidden="true">✦</span> <span id="streakText">0 days streak</span></div></div>
+            <div class="dashboard-grid">
+              <article class="goal-progress-card"><div class="card-heading-row"><div><p class="card-label">SAVING FOR</p><h3 id="dashboardGoal">Your goal</h3></div><span class="goal-icon" id="dashboardGoalIcon" aria-hidden="true"><span class="goal-sprite goal-skateboard"></span></span></div><div class="money-row"><strong id="savedAmount">$0</strong><span>of <b id="goalAmount">$80</b></span></div><div class="progress-track" role="progressbar" aria-label="Savings progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressBar"></span></div><div class="progress-footer"><span id="progressPercent">0% happy</span><span id="remainingAmount">$80 to go</span></div><div class="goal-meta"><span id="dueDateText">Due date</span><span id="goalNoteText"></span></div></article>
+              <article class="stronger-card"><div class="stronger-art" aria-hidden="true"><span>↗</span></div><div><p class="card-label">PAL POWER</p><h3 id="powerText">Getting ready</h3><p id="powerDetail">Save a little to power up.</p></div></article>
+            </div>
+            <div class="action-card"><div class="action-copy"><span class="action-spark" aria-hidden="true">✦</span><div><h3>Manage your savings</h3><p>Put money in or take some out whenever you need to.</p></div></div><div class="save-actions"><div class="money-action-group add-money-group"><span class="money-action-label">Put in</span><button type="button" class="save-button" data-saving-action="add" data-save="5">+$5</button><button type="button" class="save-button" data-saving-action="add" data-save="10">+$10</button><button type="button" class="save-button" data-saving-action="add" data-save="20">+$20</button><div class="custom-save"><span>$</span><input id="customSaveAmount" type="number" min="1" max="9999" placeholder="Other" aria-label="Other amount to add" /><button id="customSaveButton" type="button" aria-label="Add other saved amount">Add</button></div></div><div class="money-action-group remove-money-group"><span class="money-action-label">Take out</span><button type="button" class="save-button remove-button" data-saving-action="remove" data-save="5">−$5</button><button type="button" class="save-button remove-button" data-saving-action="remove" data-save="10">−$10</button><button type="button" class="save-button remove-button" data-saving-action="remove" data-save="20">−$20</button><div class="custom-save"><span>$</span><input id="customRemoveAmount" type="number" min="1" max="9999" placeholder="Other" aria-label="Other amount to take out" /><button id="customRemoveButton" type="button" aria-label="Take out other saved amount">Take out</button></div></div></div></div>
+            <div class="milestone-celebration" id="milestoneCelebration" role="status" aria-live="polite" hidden><span aria-hidden="true">✦</span><strong id="milestoneText">Nice work!</strong><span aria-hidden="true">✦</span></div>
+            <div class="tiny-note life-note"><span aria-hidden="true">♡</span> <span id="lifeText">Save at least once every 3 days to keep your buddy healthy.</span></div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="footer"><span>Made for tiny steps &amp; big dreams</span><span aria-hidden="true">♡</span></footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
