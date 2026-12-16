@@ -553,29 +553,20 @@ function drawGoals() {
   return goals;
 }
 
-fs.mkdirSync("assets/pets/polished", { recursive: true });
-const allowedPetFiles = new Set(petTypes.map((type) => `${type}.png`));
-for (const file of fs.readdirSync("assets/pets/polished")) {
-  if (file.endsWith(".png") && !allowedPetFiles.has(file)) fs.unlinkSync(`assets/pets/polished/${file}`);
-}
 const combined = canvas(petTypes.length * PET_FRAME, SHEET_HEIGHT);
 petTypes.forEach((type, cell) => {
-  const sheet = canvas(PET_FRAME, SHEET_HEIGHT);
   for (let age = 0; age < 3; age += 1) {
     for (let powered = 0; powered < 2; powered += 1) {
       const exact = getKenneySprite(type);
       if (exact) {
         if (powered === 0) {
           drawExactKenney(combined, cell, age, type);
-          drawExactKenney(sheet, 0, age, type);
         }
       } else {
         drawPet(combined, cell, age, powered === 1, type);
-        drawPet(sheet, 0, age, powered === 1, type);
       }
     }
   }
-  fs.writeFileSync(`assets/pets/polished/${type}.png`, makePng(PET_FRAME, SHEET_HEIGHT, sheet.pixels));
 });
 
 fs.writeFileSync("assets/pocket-pals-pets.png", makePng(petTypes.length * PET_FRAME, SHEET_HEIGHT, combined.pixels));

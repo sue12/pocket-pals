@@ -61,8 +61,18 @@ function renderRarityOdds() {
 }
 
 function petSheetUrl(pet) {
+  return 'url("assets/pocket-pals-pets.png")';
+}
+
+function petSpriteColumn(pet) {
   const safePet = petTypes.includes(pet) ? pet : "rabbit";
-  return `url("assets/pets/polished/${safePet}.png")`;
+  return String(petTypes.indexOf(safePet));
+}
+
+function setPetSpriteSheet(element, pet) {
+  if (!element) return;
+  element.style.setProperty("--pet-sheet", petSheetUrl(pet));
+  element.style.setProperty("--pet-column", petSpriteColumn(pet));
 }
 
 function getProgress(saved = state.saved) {
@@ -317,7 +327,7 @@ function renderPet() {
   petIllustration.classList.toggle("is-dead", state.dead);
   petIllustration.classList.remove("age-kid", "age-teen", "age-adult");
   petIllustration.classList.add(`age-${petAgeLabels[petAge].toLowerCase()}`);
-  petIllustration.style.setProperty("--pet-sheet", petSheetUrl(state.pet));
+  setPetSpriteSheet(petIllustration, state.pet);
   petIllustration.style.setProperty("--sprite-y", `${-spriteRow * 192}px`);
   petIllustration.style.setProperty("--sprite-filter", "none");
   petIllustration.setAttribute("aria-label", `${state.name === "No name" ? "Unnamed" : state.name} ${state.pet} preview`);
@@ -528,7 +538,7 @@ function renderLegacyHomeCards() {
     const cardProgress = data.target ? Math.min(1, Math.max(0, data.saved / data.target)) : 0;
     const cardAge = getPetAge(cardProgress);
     sprite.className = `tama-card-pet age-${petAgeLabels[cardAge].toLowerCase()}${data.dead ? " dead" : ""}`;
-    sprite.style.setProperty("--pet-sheet", petSheetUrl(data.pet));
+    setPetSpriteSheet(sprite, data.pet);
     sprite.style.setProperty("--home-pet-row", String(getPetSpriteRow(cardProgress)));
     status.className = data.dead ? "tama-status dead-status" : data.lonely ? "tama-status lonely-status" : "tama-status growing";
     status.textContent = data.dead ? "Passed away" : data.lonely ? "Lonely" : "Hatched!";
@@ -576,7 +586,7 @@ function renderLegacyHome() {
   if (state.dead) {
     activeCard.href = "pet.html?slot=0";
     activeSprite.className = `tama-card-pet age-${petAgeLabels[petAge].toLowerCase()} dead`;
-    activeSprite.style.setProperty("--pet-sheet", petSheetUrl(state.pet));
+    setPetSpriteSheet(activeSprite, state.pet);
     activeSprite.style.setProperty("--home-pet-row", spriteRow);
     activeSprite.setAttribute("aria-label", `${state.name} buddy passed away`);
     activeName.textContent = state.name;
@@ -592,7 +602,7 @@ function renderLegacyHome() {
     return;
   }
   activeSprite.className = `tama-card-pet age-${petAgeLabels[petAge].toLowerCase()}${progress > 0 ? " powered" : ""}`;
-  activeSprite.style.setProperty("--pet-sheet", petSheetUrl(state.pet));
+  setPetSpriteSheet(activeSprite, state.pet);
   activeSprite.style.setProperty("--home-pet-row", spriteRow);
   activeSprite.setAttribute("aria-label", `${state.name} ${state.pet}`);
   activeName.textContent = state.name;
@@ -661,7 +671,7 @@ function renderPetCards() {
     const petAge = getPetAge(progress);
     const rarity = rarityInfo(data.rarity);
     sprite.className = `tama-card-pet age-${petAgeLabels[petAge].toLowerCase()}${data.dead ? " dead" : ""}`;
-    sprite.style.setProperty("--pet-sheet", petSheetUrl(data.pet));
+    setPetSpriteSheet(sprite, data.pet);
     sprite.style.setProperty("--home-pet-row", String(getPetSpriteRow(progress)));
     sprite.setAttribute("aria-label", `${data.name} ${data.pet}`);
     card.setAttribute("aria-label", `Open ${data.name} ${data.pet}`);
@@ -876,7 +886,7 @@ function initGoalPage() {
     previewMood.textContent = "Your pal is hatching…";
     goalForm.setAttribute("aria-busy", "true");
     if (hatchCutscene) {
-      if (cutscenePet) cutscenePet.style.setProperty("--pet-sheet", petSheetUrl(newPet));
+      if (cutscenePet) setPetSpriteSheet(cutscenePet, newPet);
       if (cutsceneRarity) {
         const rarity = rarityInfo(newRarity);
         cutsceneRarity.textContent = `${rarity.label} rarity revealed`;
